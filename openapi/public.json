@@ -1,0 +1,5775 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.AdBreak": {
+      "properties": {
+        "offset_ms": {
+          "type": "integer"
+        },
+        "type": {
+          "example": "midroll",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Award": {
+      "properties": {
+        "icon_url": {
+          "type": "string"
+        },
+        "is_current_award": {
+          "type": "boolean"
+        },
+        "is_winner": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.BrowseIndexEntry": {
+      "properties": {
+        "offset": {
+          "description": "Browse start offset of this letter with sort_by=alphabetical.",
+          "example": 30,
+          "type": "integer"
+        },
+        "prefix": {
+          "description": "Letter, or # for titles starting with a digit or symbol.",
+          "example": "A",
+          "type": "string"
+        },
+        "title": {
+          "description": "First title under this letter.",
+          "type": "string"
+        },
+        "total": {
+          "description": "Number of titles under this letter.",
+          "example": 116,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.BrowseIndexResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "letters": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.BrowseIndexEntry"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 2131,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.BrowseResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "n": {
+          "example": 36,
+          "type": "integer"
+        },
+        "next_start": {
+          "description": "Offset of the next page, or null on the last page.",
+          "type": "integer"
+        },
+        "start": {
+          "example": 0,
+          "type": "integer"
+        },
+        "total": {
+          "example": 2131,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Category"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "total": {
+          "example": 16,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Category": {
+      "properties": {
+        "id": {
+          "example": "action",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/crunchyroll.Image"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "localization": {
+          "$ref": "#/definitions/crunchyroll.Localization"
+        },
+        "slug": {
+          "example": "action",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.CollectionResponse": {
+      "properties": {
+        "collection_id": {
+          "example": "Curation_Collections/Dynamic/Top_10_US",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 10,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.ContentDescriptor": {
+      "properties": {
+        "label": {
+          "example": "Violence",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Episode": {
+      "properties": {
+        "ad_breaks": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.AdBreak"
+          },
+          "type": "array"
+        },
+        "audio_locale": {
+          "example": "ja-JP",
+          "type": "string"
+        },
+        "availability_ends": {
+          "type": "string"
+        },
+        "availability_notes": {
+          "type": "string"
+        },
+        "availability_starts": {
+          "type": "string"
+        },
+        "availability_status": {
+          "type": "string"
+        },
+        "available_date": {
+          "type": "string"
+        },
+        "available_offline": {
+          "type": "boolean"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "closed_captions_available": {
+          "type": "boolean"
+        },
+        "content_descriptors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_descriptors_with_symbol": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.ContentDescriptor"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "example": 1435217,
+          "type": "integer"
+        },
+        "eligible_region": {
+          "type": "string"
+        },
+        "episode": {
+          "example": "1",
+          "type": "string"
+        },
+        "episode_air_date": {
+          "example": "2020-10-03T01:00:00+09:00",
+          "type": "string"
+        },
+        "episode_number": {
+          "example": 1,
+          "type": "integer"
+        },
+        "extended_maturity_rating": {
+          "$ref": "#/definitions/crunchyroll.MaturityRating"
+        },
+        "free_available_date": {
+          "type": "string"
+        },
+        "hd_flag": {
+          "type": "boolean"
+        },
+        "id": {
+          "example": "G8WUND3JW",
+          "type": "string"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/crunchyroll.Image"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "is_clip": {
+          "type": "boolean"
+        },
+        "is_dubbed": {
+          "type": "boolean"
+        },
+        "is_mature": {
+          "type": "boolean"
+        },
+        "is_premium_only": {
+          "type": "boolean"
+        },
+        "is_subbed": {
+          "type": "boolean"
+        },
+        "language_presentation": {
+          "$ref": "#/definitions/crunchyroll.LanguagePresentation"
+        },
+        "linked_guid": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "mature_blocked": {
+          "type": "boolean"
+        },
+        "maturity_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "next_episode_id": {
+          "type": "string"
+        },
+        "next_episode_title": {
+          "type": "string"
+        },
+        "premium_available_date": {
+          "type": "string"
+        },
+        "premium_date": {
+          "type": "string"
+        },
+        "production_episode_id": {
+          "type": "string"
+        },
+        "recent_audio_locale": {
+          "type": "string"
+        },
+        "recent_variant": {
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_display_number": {
+          "type": "string"
+        },
+        "season_id": {
+          "type": "string"
+        },
+        "season_number": {
+          "type": "integer"
+        },
+        "season_sequence_number": {
+          "type": "integer"
+        },
+        "season_slug_title": {
+          "type": "string"
+        },
+        "season_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_title": {
+          "type": "string"
+        },
+        "seo_description": {
+          "type": "string"
+        },
+        "seo_title": {
+          "type": "string"
+        },
+        "sequence_number": {
+          "example": 1,
+          "type": "number"
+        },
+        "series_id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "series_slug_title": {
+          "type": "string"
+        },
+        "series_title": {
+          "example": "JUJUTSU KAISEN",
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "slug_title": {
+          "type": "string"
+        },
+        "subtitle_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tenant_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Ryomen Sukuna",
+          "type": "string"
+        },
+        "upload_date": {
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Version"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.EpisodeFields": {
+      "properties": {
+        "ad_breaks": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.AdBreak"
+          },
+          "type": "array"
+        },
+        "audio_locale": {
+          "example": "ja-JP",
+          "type": "string"
+        },
+        "availability_ends": {
+          "type": "string"
+        },
+        "availability_notes": {
+          "type": "string"
+        },
+        "availability_starts": {
+          "type": "string"
+        },
+        "availability_status": {
+          "type": "string"
+        },
+        "available_date": {
+          "type": "string"
+        },
+        "available_offline": {
+          "type": "boolean"
+        },
+        "closed_captions_available": {
+          "type": "boolean"
+        },
+        "content_descriptors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_descriptors_with_symbol": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.ContentDescriptor"
+          },
+          "type": "array"
+        },
+        "duration_ms": {
+          "example": 1435217,
+          "type": "integer"
+        },
+        "eligible_region": {
+          "type": "string"
+        },
+        "episode": {
+          "example": "1",
+          "type": "string"
+        },
+        "episode_air_date": {
+          "example": "2020-10-03T01:00:00+09:00",
+          "type": "string"
+        },
+        "episode_number": {
+          "example": 1,
+          "type": "integer"
+        },
+        "extended_maturity_rating": {
+          "$ref": "#/definitions/crunchyroll.MaturityRating"
+        },
+        "free_available_date": {
+          "type": "string"
+        },
+        "hd_flag": {
+          "type": "boolean"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "is_clip": {
+          "type": "boolean"
+        },
+        "is_dubbed": {
+          "type": "boolean"
+        },
+        "is_mature": {
+          "type": "boolean"
+        },
+        "is_premium_only": {
+          "type": "boolean"
+        },
+        "is_subbed": {
+          "type": "boolean"
+        },
+        "language_presentation": {
+          "$ref": "#/definitions/crunchyroll.LanguagePresentation"
+        },
+        "linked_guid": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "mature_blocked": {
+          "type": "boolean"
+        },
+        "maturity_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "next_episode_id": {
+          "type": "string"
+        },
+        "next_episode_title": {
+          "type": "string"
+        },
+        "premium_available_date": {
+          "type": "string"
+        },
+        "premium_date": {
+          "type": "string"
+        },
+        "production_episode_id": {
+          "type": "string"
+        },
+        "recent_audio_locale": {
+          "type": "string"
+        },
+        "recent_variant": {
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_display_number": {
+          "type": "string"
+        },
+        "season_id": {
+          "type": "string"
+        },
+        "season_number": {
+          "type": "integer"
+        },
+        "season_sequence_number": {
+          "type": "integer"
+        },
+        "season_slug_title": {
+          "type": "string"
+        },
+        "season_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_title": {
+          "type": "string"
+        },
+        "sequence_number": {
+          "example": 1,
+          "type": "number"
+        },
+        "series_id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "series_slug_title": {
+          "type": "string"
+        },
+        "series_title": {
+          "example": "JUJUTSU KAISEN",
+          "type": "string"
+        },
+        "subtitle_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tenant_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upload_date": {
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Version"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.EpisodeResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "episode": {
+          "$ref": "#/definitions/crunchyroll.Episode"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.EpisodesResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "episodes": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Episode"
+          },
+          "type": "array"
+        },
+        "season_id": {
+          "example": "G6Q9GGV46",
+          "type": "string"
+        },
+        "total": {
+          "example": 24,
+          "type": "integer"
+        },
+        "versions_considered": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.FeedNode": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.FeedNode"
+          },
+          "type": "array"
+        },
+        "collection_id": {
+          "description": "Collection id parsed from props.link, ready for crunchyroll-collection.",
+          "example": "Curation_Collections/Dynamic/Top_10_US",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "props": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "type": {
+          "example": "PersonalizedCollection",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.HomeFeedResponse": {
+      "properties": {
+        "collection_ids": {
+          "description": "Every collection id referenced by the feed, in feed order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "feed": {
+          "$ref": "#/definitions/crunchyroll.FeedNode"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Image": {
+      "properties": {
+        "height": {
+          "example": 1080,
+          "type": "integer"
+        },
+        "source": {
+          "example": "https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=1920,height=1080/catalog/crunchyroll/a4c8.jpg",
+          "type": "string"
+        },
+        "type": {
+          "example": "poster_wide",
+          "type": "string"
+        },
+        "width": {
+          "example": 1920,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Language": {
+      "properties": {
+        "code": {
+          "description": "BCP 47 code to pass to the audio or subtitle filters.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name as the site prints it.",
+          "example": "English",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.LanguagePresentation": {
+      "properties": {
+        "audio_locale": {
+          "type": "string"
+        },
+        "audio_notation": {
+          "type": "string"
+        },
+        "audio_notation_reason": {
+          "type": "string"
+        },
+        "is_original_audio": {
+          "type": "boolean"
+        },
+        "text_locale": {
+          "type": "string"
+        },
+        "text_notation": {
+          "type": "string"
+        },
+        "text_notation_reason": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.LanguagesResponse": {
+      "properties": {
+        "audio_languages": {
+          "description": "Audio languages, for filtered_audio_locale, force_locale and\npreferred_audio_language. Includes ja-JP (original Japanese audio).",
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Language"
+          },
+          "type": "array"
+        },
+        "source": {
+          "description": "live when read from the site's config just now or within the cache\nwindow, pinned when the config could not be read.",
+          "example": "live",
+          "type": "string"
+        },
+        "subtitle_languages": {
+          "description": "Subtitle languages, for filtered_text_locale.",
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Language"
+          },
+          "type": "array"
+        },
+        "ui_locales": {
+          "description": "Interface locales accepted by the locale parameter.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Localization": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "title": {
+          "example": "Action",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.LocalizedImage": {
+      "properties": {
+        "behavior": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MaturityRating": {
+      "properties": {
+        "level": {
+          "example": "M3",
+          "type": "string"
+        },
+        "rating": {
+          "example": "TV-MA",
+          "type": "string"
+        },
+        "system": {
+          "example": "MPAA",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicArtist": {
+      "properties": {
+        "concerts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicGenre"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "MA179CB50D",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/crunchyroll.Image"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "LiSA",
+          "type": "string"
+        },
+        "publishDate": {
+          "type": "string"
+        },
+        "readyToPublish": {
+          "type": "boolean"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "totalConcertDurationMs": {
+          "type": "integer"
+        },
+        "totalVideoDurationMs": {
+          "type": "integer"
+        },
+        "type": {
+          "example": "musicArtist",
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        },
+        "videos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicArtistCredit": {
+      "properties": {
+        "connector": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sequenceNumber": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicArtistRef": {
+      "properties": {
+        "id": {
+          "example": "MA179CB50D",
+          "type": "string"
+        },
+        "name": {
+          "example": "LiSA",
+          "type": "string"
+        },
+        "slug": {
+          "example": "lisa",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicArtistsResponse": {
+      "properties": {
+        "artists": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicArtist"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "total": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicAvailability": {
+      "properties": {
+        "endDate": {
+          "type": "string"
+        },
+        "startDate": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicFeedItem": {
+      "properties": {
+        "button_text": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {},
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "link": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "third_party_impression_tracker": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicFeedResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicFeedRow"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 14,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicFeedRow": {
+      "properties": {
+        "collection_items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicFeedItem"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "display_type": {
+          "example": "shelf",
+          "type": "string"
+        },
+        "id": {
+          "example": "collection-111867",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicFeedItem"
+          },
+          "type": "array"
+        },
+        "link": {
+          "type": "string"
+        },
+        "new_window": {
+          "type": "boolean"
+        },
+        "object": {
+          "$ref": "#/definitions/crunchyroll.MusicArtist"
+        },
+        "resource_type": {
+          "example": "curated_collection",
+          "type": "string"
+        },
+        "response_type": {
+          "example": "music_video",
+          "type": "string"
+        },
+        "source_media_id": {
+          "type": "string"
+        },
+        "source_media_title": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Music From My Hero Academia",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicGenre": {
+      "properties": {
+        "displayValue": {
+          "example": "J-Pop",
+          "type": "string"
+        },
+        "id": {
+          "example": "j-pop",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicListResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicMedia"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 12,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.MusicMedia": {
+      "properties": {
+        "animeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "artist": {
+          "$ref": "#/definitions/crunchyroll.MusicArtistRef"
+        },
+        "artists": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/crunchyroll.MusicArtistCredit"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "availability": {
+          "$ref": "#/definitions/crunchyroll.MusicAvailability"
+        },
+        "copyright": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "displayArtistName": {
+          "type": "string"
+        },
+        "displayArtistNameRequired": {
+          "type": "boolean"
+        },
+        "durationMs": {
+          "type": "integer"
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicGenre"
+          },
+          "type": "array"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "example": "MV4627F40D",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/crunchyroll.Image"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "isMature": {
+          "type": "boolean"
+        },
+        "isPremiumOnly": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "licensor": {
+          "type": "string"
+        },
+        "matureBlocked": {
+          "type": "boolean"
+        },
+        "maturityRatings": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "new": {
+          "type": "boolean"
+        },
+        "originalRelease": {
+          "type": "string"
+        },
+        "publishDate": {
+          "type": "string"
+        },
+        "readyToPublish": {
+          "type": "boolean"
+        },
+        "search_metadata": {
+          "$ref": "#/definitions/crunchyroll.SearchMetadata"
+        },
+        "sequenceNumber": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "streams_link": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "example": "musicVideo",
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.NewsItem": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "publish_date": {
+          "example": "2026-11-22T03:15:00.000Z",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.NewsResponse": {
+      "properties": {
+        "latest_news": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.NewsItem"
+          },
+          "type": "array"
+        },
+        "top_news": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.NewsItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.ObjectsResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "missing": {
+          "description": "Ids the upstream did not return (unknown or unavailable in the catalogue).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requested": {
+          "description": "Ids that were requested.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Panel": {
+      "properties": {
+        "channel_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "episode_metadata": {
+          "$ref": "#/definitions/crunchyroll.EpisodeFields"
+        },
+        "external_id": {
+          "example": "SRZ.271193",
+          "type": "string"
+        },
+        "id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/crunchyroll.Image"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "images_localized": {
+          "additionalProperties": {
+            "$ref": "#/definitions/crunchyroll.LocalizedImage"
+          },
+          "type": "object"
+        },
+        "language_presentation": {
+          "$ref": "#/definitions/crunchyroll.LanguagePresentation"
+        },
+        "last_public": {
+          "type": "string"
+        },
+        "linked_resource_key": {
+          "type": "string"
+        },
+        "new": {
+          "type": "boolean"
+        },
+        "promo_description": {
+          "type": "string"
+        },
+        "promo_title": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/crunchyroll.StarRating"
+        },
+        "search_metadata": {
+          "$ref": "#/definitions/crunchyroll.SearchMetadata"
+        },
+        "series_metadata": {
+          "$ref": "#/definitions/crunchyroll.SeriesMetadata"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "slug_title": {
+          "type": "string"
+        },
+        "title": {
+          "example": "JUJUTSU KAISEN",
+          "type": "string"
+        },
+        "type": {
+          "example": "series",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.RatingBucket": {
+      "properties": {
+        "displayed": {
+          "example": "794.8",
+          "type": "string"
+        },
+        "percentage": {
+          "example": 93,
+          "type": "integer"
+        },
+        "unit": {
+          "example": "K",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.RatingResponse": {
+      "properties": {
+        "id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "stars": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/crunchyroll.StarRating"
+            }
+          ],
+          "description": "Star rating of a series or movie."
+        },
+        "type": {
+          "example": "series",
+          "type": "string"
+        },
+        "votes": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/crunchyroll.VoteRating"
+            }
+          ],
+          "description": "Up/down votes of an episode."
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.ReleaseCalendarResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "episodes": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "from_date": {
+          "example": "2026-11-17T00:00:00Z",
+          "type": "string"
+        },
+        "next_start": {
+          "type": "integer"
+        },
+        "start": {
+          "example": 0,
+          "type": "integer"
+        },
+        "to_date": {
+          "example": "2026-11-24T23:59:59Z",
+          "type": "string"
+        },
+        "total": {
+          "example": 268,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SearchGroup": {
+      "properties": {
+        "count": {
+          "example": 506,
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "music_items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.MusicMedia"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "series",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SearchMetadata": {
+      "properties": {
+        "popularity_score": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SearchResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SearchGroup"
+          },
+          "type": "array"
+        },
+        "n": {
+          "example": 20,
+          "type": "integer"
+        },
+        "query": {
+          "example": "one piece",
+          "type": "string"
+        },
+        "start": {
+          "example": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Season": {
+      "properties": {
+        "audio_locale": {
+          "example": "ja-JP",
+          "type": "string"
+        },
+        "audio_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "availability_notes": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "content_descriptors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_descriptors_with_symbol": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.ContentDescriptor"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extended_maturity_rating": {
+          "$ref": "#/definitions/crunchyroll.MaturityRating"
+        },
+        "id": {
+          "example": "G6Q9GGV46",
+          "type": "string"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/crunchyroll.Image"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "images_localized": {
+          "additionalProperties": {
+            "$ref": "#/definitions/crunchyroll.LocalizedImage"
+          },
+          "type": "object"
+        },
+        "is_complete": {
+          "type": "boolean"
+        },
+        "is_dubbed": {
+          "type": "boolean"
+        },
+        "is_mature": {
+          "type": "boolean"
+        },
+        "is_simulcast": {
+          "type": "boolean"
+        },
+        "is_subbed": {
+          "type": "boolean"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mature_blocked": {
+          "type": "boolean"
+        },
+        "maturity_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "number_of_episodes": {
+          "example": 24,
+          "type": "integer"
+        },
+        "season_display_number": {
+          "type": "string"
+        },
+        "season_number": {
+          "example": 1,
+          "type": "integer"
+        },
+        "season_sequence_number": {
+          "type": "integer"
+        },
+        "season_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "seo_description": {
+          "type": "string"
+        },
+        "seo_title": {
+          "type": "string"
+        },
+        "series_id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "slug_title": {
+          "type": "string"
+        },
+        "subtitle_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "JUJUTSU KAISEN",
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Version"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeasonalTag": {
+      "properties": {
+        "id": {
+          "example": "fall-2026",
+          "type": "string"
+        },
+        "localization": {
+          "$ref": "#/definitions/crunchyroll.Localization"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeasonalTagsResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SeasonalTag"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 72,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeasonsResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "seasons": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Season"
+          },
+          "type": "array"
+        },
+        "series_id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "total": {
+          "example": 4,
+          "type": "integer"
+        },
+        "versions_considered": {
+          "description": "versions_considered from the upstream meta: true when season ids were\nresolved for the requested audio version.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Series": {
+      "properties": {
+        "audio_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "availability_notes": {
+          "type": "string"
+        },
+        "availability_status": {
+          "type": "string"
+        },
+        "awards": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Award"
+          },
+          "type": "array"
+        },
+        "channel_id": {
+          "example": "crunchyroll",
+          "type": "string"
+        },
+        "content_descriptors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_descriptors_with_symbol": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.ContentDescriptor"
+          },
+          "type": "array"
+        },
+        "content_provider": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "episode_count": {
+          "example": 59,
+          "type": "integer"
+        },
+        "extended_description": {
+          "type": "string"
+        },
+        "extended_maturity_rating": {
+          "$ref": "#/definitions/crunchyroll.MaturityRating"
+        },
+        "id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/crunchyroll.Image"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "images_localized": {
+          "additionalProperties": {
+            "$ref": "#/definitions/crunchyroll.LocalizedImage"
+          },
+          "type": "object"
+        },
+        "is_dubbed": {
+          "type": "boolean"
+        },
+        "is_mature": {
+          "type": "boolean"
+        },
+        "is_simulcast": {
+          "type": "boolean"
+        },
+        "is_subbed": {
+          "type": "boolean"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "language_presentation": {
+          "$ref": "#/definitions/crunchyroll.LanguagePresentation"
+        },
+        "mature_blocked": {
+          "type": "boolean"
+        },
+        "maturity_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_count": {
+          "example": 59,
+          "type": "integer"
+        },
+        "season_count": {
+          "example": 4,
+          "type": "integer"
+        },
+        "season_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "seo_description": {
+          "type": "string"
+        },
+        "seo_title": {
+          "type": "string"
+        },
+        "series_launch_year": {
+          "example": 2020,
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "slug_title": {
+          "example": "jujutsu-kaisen",
+          "type": "string"
+        },
+        "subtitle_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "JUJUTSU KAISEN",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeriesMappingResponse": {
+      "properties": {
+        "anime": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "manga": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "series_id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "shop": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "updated": {}
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeriesMetadata": {
+      "properties": {
+        "audio_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "availability_notes": {
+          "type": "string"
+        },
+        "availability_status": {
+          "type": "string"
+        },
+        "awards": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Award"
+          },
+          "type": "array"
+        },
+        "content_descriptors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_descriptors_with_symbol": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.ContentDescriptor"
+          },
+          "type": "array"
+        },
+        "episode_count": {
+          "type": "integer"
+        },
+        "extended_description": {
+          "type": "string"
+        },
+        "extended_maturity_rating": {
+          "$ref": "#/definitions/crunchyroll.MaturityRating"
+        },
+        "is_dubbed": {
+          "type": "boolean"
+        },
+        "is_mature": {
+          "type": "boolean"
+        },
+        "is_simulcast": {
+          "type": "boolean"
+        },
+        "is_subbed": {
+          "type": "boolean"
+        },
+        "language_presentation": {
+          "$ref": "#/definitions/crunchyroll.LanguagePresentation"
+        },
+        "linked_guid": {
+          "type": "string"
+        },
+        "mature_blocked": {
+          "type": "boolean"
+        },
+        "maturity_ratings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_count": {
+          "type": "integer"
+        },
+        "series_launch_year": {
+          "type": "integer"
+        },
+        "subtitle_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tenant_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SeriesResponse": {
+      "properties": {
+        "country": {
+          "description": "Catalogue country the anonymous token belongs to (US).",
+          "example": "US",
+          "type": "string"
+        },
+        "series": {
+          "$ref": "#/definitions/crunchyroll.Series"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SimilarResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.Panel"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 20,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SitemapAlternate": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "hreflang": {
+          "example": "de-DE",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SitemapRef": {
+      "properties": {
+        "letter": {
+          "description": "Letter for the per-letter series and episode sitemaps (# for digits and\nsymbols).",
+          "example": "A",
+          "type": "string"
+        },
+        "page": {
+          "description": "Zero-based page of a paged sitemap.",
+          "example": 0,
+          "type": "integer"
+        },
+        "section": {
+          "description": "Section derived from the path, e.g. episode, series, movies, simulcasts,\nnews/en-US/latest.",
+          "example": "episode",
+          "type": "string"
+        },
+        "url": {
+          "description": "Exact URL to pass to crunchyroll-sitemap-urls.",
+          "example": "https://www.crunchyroll.com/sitemaps/episode/A.xml?page=0",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SitemapURL": {
+      "properties": {
+        "alternates": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SitemapAlternate"
+          },
+          "type": "array"
+        },
+        "changefreq": {
+          "example": "daily",
+          "type": "string"
+        },
+        "content_id": {
+          "description": "Content id parsed from /series/<id>/ or /watch/<id>/ URLs.",
+          "example": "GR19QM426",
+          "type": "string"
+        },
+        "lastmod": {
+          "type": "string"
+        },
+        "loc": {
+          "example": "https://www.crunchyroll.com/watch/GR19QM426/a",
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SitemapURLsResponse": {
+      "properties": {
+        "sitemap": {
+          "type": "string"
+        },
+        "total": {
+          "example": 1000,
+          "type": "integer"
+        },
+        "urls": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SitemapURL"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SitemapsResponse": {
+      "properties": {
+        "sections": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of child sitemaps per section.",
+          "type": "object"
+        },
+        "sitemaps": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SitemapRef"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 168,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.StarRating": {
+      "properties": {
+        "1s": {
+          "$ref": "#/definitions/crunchyroll.RatingBucket"
+        },
+        "2s": {
+          "$ref": "#/definitions/crunchyroll.RatingBucket"
+        },
+        "3s": {
+          "$ref": "#/definitions/crunchyroll.RatingBucket"
+        },
+        "4s": {
+          "$ref": "#/definitions/crunchyroll.RatingBucket"
+        },
+        "5s": {
+          "$ref": "#/definitions/crunchyroll.RatingBucket"
+        },
+        "average": {
+          "example": "4.9",
+          "type": "string"
+        },
+        "total": {
+          "example": 858760,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SubCategoriesResponse": {
+      "properties": {
+        "category": {
+          "example": "action",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "sub_categories": {
+          "items": {
+            "$ref": "#/definitions/crunchyroll.SubCategory"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 9,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.SubCategory": {
+      "properties": {
+        "id": {
+          "example": "isekai",
+          "type": "string"
+        },
+        "localization": {
+          "$ref": "#/definitions/crunchyroll.Localization"
+        },
+        "parent_category_id": {
+          "example": "adventure",
+          "type": "string"
+        },
+        "slug": {
+          "example": "isekai",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.UpNext": {
+      "properties": {
+        "fully_watched": {
+          "type": "boolean"
+        },
+        "never_watched": {
+          "type": "boolean"
+        },
+        "panel": {
+          "$ref": "#/definitions/crunchyroll.Panel"
+        },
+        "playhead": {
+          "type": "integer"
+        },
+        "shortcut": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.UpNextResponse": {
+      "properties": {
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "id": {
+          "example": "GRDV0019R",
+          "type": "string"
+        },
+        "up_next": {
+          "$ref": "#/definitions/crunchyroll.UpNext"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.Version": {
+      "properties": {
+        "audio_locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "guid": {
+          "example": "G8WUND3JW",
+          "type": "string"
+        },
+        "is_premium_only": {
+          "type": "boolean"
+        },
+        "media_guid": {
+          "type": "string"
+        },
+        "original": {
+          "type": "boolean"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_guid": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.VoteCount": {
+      "properties": {
+        "displayed": {
+          "example": "90.7",
+          "type": "string"
+        },
+        "unit": {
+          "example": "K",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.VoteRating": {
+      "properties": {
+        "down": {
+          "$ref": "#/definitions/crunchyroll.VoteCount"
+        },
+        "total": {
+          "example": 91522,
+          "type": "integer"
+        },
+        "up": {
+          "$ref": "#/definitions/crunchyroll.VoteCount"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.browseIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.BrowseIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.browseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.BrowseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.collectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.CollectionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.episodeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.EpisodeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.episodesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.EpisodesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.homeFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.HomeFeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.languagesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.LanguagesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.musicArtistsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.MusicArtistsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.musicFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.MusicFeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.musicListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.MusicListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.newsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.NewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.objectsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.ObjectsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.ratingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.RatingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.releaseCalendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.ReleaseCalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.seasonalTagsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SeasonalTagsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.seasonsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SeasonsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.seriesMappingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SeriesMappingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.seriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SeriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.similarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SimilarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.sitemapURLsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SitemapURLsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.sitemapsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SitemapsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.subCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.SubCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "crunchyroll.upNextResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/crunchyroll.UpNextResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/crunchyroll/browse": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the Crunchyroll catalogue with every filter the site's browse pages send: sort order, content type, categories and sub-categories, simulcast season, sub/dub flags, audio and subtitle language and a title match. total is the full count for the filters; page with start and n.",
+        "operationId": "crunchyroll-browse",
+        "parameters": [
+          {
+            "description": "Sort order; default is the source's own (alphabetical)",
+            "enum": [
+              "popularity",
+              "newly_added",
+              "alphabetical"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string",
+            "x-example": "popularity"
+          },
+          {
+            "description": "Content type; default series and movies together",
+            "enum": [
+              "series",
+              "movie_listing",
+              "episode"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "series"
+          },
+          {
+            "description": "Comma-separated category ids, all of which must match, e.g. action or action,isekai. Values from crunchyroll-categories and crunchyroll-sub-categories",
+            "in": "query",
+            "name": "categories",
+            "type": "string",
+            "x-example": "action"
+          },
+          {
+            "description": "Simulcast season from crunchyroll-seasonal-tags, e.g. fall-2026",
+            "in": "query",
+            "name": "seasonal_tag",
+            "type": "string",
+            "x-example": "fall-2026"
+          },
+          {
+            "description": "Only titles with (true) or without (false) subtitles",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "is_subbed",
+            "type": "string",
+            "x-example": "true"
+          },
+          {
+            "description": "Only titles with (true) or without (false) a dub",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "is_dubbed",
+            "type": "string",
+            "x-example": "true"
+          },
+          {
+            "description": "Audio language the title must have, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "filtered_audio_locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Subtitle language the title must have, e.g. es-419. Values come from crunchyroll-languages (subtitle_languages)",
+            "in": "query",
+            "name": "filtered_text_locale",
+            "type": "string",
+            "x-example": "es-419"
+          },
+          {
+            "description": "Text the title must match",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "naruto"
+          },
+          {
+            "description": "Page size, 1-100; default 36 (the site's own)",
+            "in": "query",
+            "name": "n",
+            "type": "integer",
+            "x-example": 36
+          },
+          {
+            "description": "Zero-based offset; default 0",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.browseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Crunchyroll catalogue",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/browse-index": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the A-Z index the site's alphabetical browse page uses to jump to a letter: for each letter (and # for digits and symbols) the number of titles, the first title and the start offset to pass to crunchyroll-browse with sort_by=alphabetical. Accepts the same type, category and sub/dub filters as crunchyroll-browse.",
+        "operationId": "crunchyroll-browse-index",
+        "parameters": [
+          {
+            "description": "Content type",
+            "enum": [
+              "series",
+              "movie_listing",
+              "episode"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "series"
+          },
+          {
+            "description": "Comma-separated category ids from crunchyroll-categories and crunchyroll-sub-categories",
+            "in": "query",
+            "name": "categories",
+            "type": "string",
+            "x-example": "action"
+          },
+          {
+            "description": "Only titles with (true) or without (false) subtitles",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "is_subbed",
+            "type": "string",
+            "x-example": "true"
+          },
+          {
+            "description": "Only titles with (true) or without (false) a dub",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "is_dubbed",
+            "type": "string",
+            "x-example": "true"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.browseIndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Crunchyroll A-Z index",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every top-level Crunchyroll category (the browse genre list: action, adventure, comedy, drama, fantasy, music, romance, sci-fi, seinen, shojo, shonen, slice of life, sports, supernatural, thriller and villains on 2026-11-24) with its localized name, description and background artwork. These ids are the categories values for crunchyroll-browse and the parents for crunchyroll-sub-categories.",
+        "operationId": "crunchyroll-categories",
+        "parameters": [
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Crunchyroll categories",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/collection": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the titles of one Crunchyroll home-feed collection (Trending, a simulcast season, an editorial list or a mood row), each with its metadata, in the collection's order: the request the home page makes for each collection row.",
+        "operationId": "crunchyroll-collection",
+        "parameters": [
+          {
+            "description": "Collection id from crunchyroll-home-feed, e.g. Curation_Collections/Dynamic/Top_10_US",
+            "in": "query",
+            "name": "collection_id",
+            "required": true,
+            "type": "string",
+            "x-example": "Curation_Collections/Dynamic/Top_10_US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.collectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the titles of a Crunchyroll home-feed collection",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/episode": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Crunchyroll episode with the same fields as crunchyroll-episodes: series and season ids and titles, numbers, description, dates, duration, ad breaks, premium flag, audio versions, subtitle locales and thumbnails, plus the next episode's id and title. Ids come from crunchyroll-episodes or a crunchyroll.com/watch/<id>/ URL.",
+        "operationId": "crunchyroll-episode",
+        "parameters": [
+          {
+            "description": "Episode id, e.g. G8WUND3JW",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "G8WUND3JW"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.episodeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Crunchyroll episode",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/episodes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every episode of one Crunchyroll season: id, title, episode number and sequence, description, air, upload, availability, free and premium dates, duration, ad-break offsets, premium-only flag, maturity ratings, sub/dub flags, audio locale and every audio version, subtitle locales, closed captions and thumbnails. filtered_audio_locale returns each episode's version in that audio language.",
+        "operationId": "crunchyroll-episodes",
+        "parameters": [
+          {
+            "description": "Season id from crunchyroll-seasons, e.g. G6Q9GGV46",
+            "in": "query",
+            "name": "season_id",
+            "required": true,
+            "type": "string",
+            "x-example": "G6Q9GGV46"
+          },
+          {
+            "description": "Return each episode's version in this audio language, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "filtered_audio_locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Subtitle language filter, forwarded as the site sends it. Values come from crunchyroll-languages (subtitle_languages)",
+            "in": "query",
+            "name": "filtered_text_locale",
+            "type": "string",
+            "x-example": "de-DE"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.episodesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Crunchyroll season's episodes",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/home-feed": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Crunchyroll home page's module tree for the catalogue region: hero cards and every collection row (Trending, the current simulcast season, editorial lists, mood rows) with its title, description and collection id. collection_ids lists every row's id for crunchyroll-collection.",
+        "operationId": "crunchyroll-home-feed",
+        "parameters": [
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.homeFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Crunchyroll home feed",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/languages": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every audio language and subtitle language Crunchyroll's language filters accept, read from the site's own configuration, plus the interface locales the locale parameter accepts. Audio languages are the values of filtered_audio_locale, force_locale and preferred_audio_language; subtitle languages are the values of filtered_text_locale.",
+        "operationId": "crunchyroll-languages",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.languagesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Crunchyroll audio and subtitle languages",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/artist-concerts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every full-length concert of a Crunchyroll Music artist with title, artists, genres, duration, release dates, availability, licensor and thumbnails. Artists without concerts return an empty list.",
+        "operationId": "crunchyroll-music-artist-concerts",
+        "parameters": [
+          {
+            "description": "Artist id (MA...)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "MA6480DAB5"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Crunchyroll Music artist's concerts",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/artist-videos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every music video of a Crunchyroll Music artist with title, artists, genres, duration, release dates, availability and thumbnails.",
+        "operationId": "crunchyroll-music-artist-videos",
+        "parameters": [
+          {
+            "description": "Artist id (MA...)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "MA179CB50D"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Crunchyroll Music artist's music videos",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/artists": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Crunchyroll Music artist documents: name, description, genres, artwork, publish dates, and the ids of every music video and concert of the artist with their total durations.",
+        "operationId": "crunchyroll-music-artists",
+        "parameters": [
+          {
+            "description": "Comma-separated artist ids (MA...), at most 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "MA179CB50D"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicArtistsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Crunchyroll Music artists",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/concerts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up Crunchyroll Music concerts by id and returns each with title, description, artists, genres, duration, release and publish dates, availability, premium flag, licensor, copyright and thumbnails.",
+        "operationId": "crunchyroll-music-concerts",
+        "parameters": [
+          {
+            "description": "Comma-separated concert ids (MC...), at most 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "MC51D55EA6"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Crunchyroll concerts",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/featured": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the music videos featured on a Crunchyroll series page (its openings and endings), each with title, artists, genres, duration, release dates, availability and thumbnails.",
+        "operationId": "crunchyroll-music-featured",
+        "parameters": [
+          {
+            "description": "Series id, e.g. GRDV0019R",
+            "in": "query",
+            "name": "series_id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Crunchyroll series' music videos",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/feed": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the rows of the Crunchyroll Music landing page: the hero carousel, featured artists, banners and curated collections of music videos, concerts and artists, with each collection's item ids.",
+        "operationId": "crunchyroll-music-feed",
+        "parameters": [
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Crunchyroll Music landing feed",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/music/videos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up Crunchyroll music videos by id and returns each with title, description, artists and roles, genres, duration, release and publish dates, availability, premium flag, licensor, copyright and thumbnails.",
+        "operationId": "crunchyroll-music-videos",
+        "parameters": [
+          {
+            "description": "Comma-separated music video ids (MV...), at most 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "MV4627F40D"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.musicListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Crunchyroll music videos",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Crunchyroll News' top stories and latest stories with title, link, image, author, publish date and summary, the feed behind the site's news menu. de-DE, fr-FR, es-419, es-ES, pt-BR, pt-PT, it-IT and ar-SA have their own editions; other locales return the English edition.",
+        "operationId": "crunchyroll-news",
+        "parameters": [
+          {
+            "description": "Number of top stories, 1-20; default 5",
+            "in": "query",
+            "name": "top_n",
+            "type": "integer",
+            "x-example": 5
+          },
+          {
+            "description": "Number of latest stories, 1-20; default 10",
+            "in": "query",
+            "name": "latest_n",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.newsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Crunchyroll News stories",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/objects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up up to 100 Crunchyroll ids in one call, the batch request the site uses for its cards: each series, movie or episode comes back as a catalogue panel with its metadata block and star rating. Ids the catalogue does not have are listed in missing instead of failing the call.",
+        "operationId": "crunchyroll-objects",
+        "parameters": [
+          {
+            "description": "Comma-separated content ids, at most 100, e.g. GRDV0019R,G8WUND3JW",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R,G8WUND3JW"
+          },
+          {
+            "description": "Audio language whose versions to prefer. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "preferred_audio_language",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.objectsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Crunchyroll titles and episodes by id",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/previous-episode": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the episode before a Crunchyroll episode, as a panel with full episode metadata, the request behind the player's previous-episode button. A first episode has no previous episode and returns 404.",
+        "operationId": "crunchyroll-previous-episode",
+        "parameters": [
+          {
+            "description": "Episode id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "GWDU893ZZ"
+          },
+          {
+            "description": "Audio language whose episode version to return. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "preferred_audio_language",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.upNextResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Crunchyroll episode before an episode",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/rating": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public rating of a Crunchyroll series, movie or episode: for series and movies the 1-5 star histogram (displayed count, unit and percentage per star), the average and the vote total; for episodes the up and down vote counts and the total.",
+        "operationId": "crunchyroll-rating",
+        "parameters": [
+          {
+            "description": "Content id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Content type; default series",
+            "enum": [
+              "series",
+              "movie_listing",
+              "episode"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "series"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.ratingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Crunchyroll content rating",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/release-calendar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the episodes Crunchyroll published in a time window, the request the site's release calendar makes: every episode panel with its series, season, episode number, air and availability dates, audio language and premium flag. The window may be up to 30 days; filtered_audio_locale=en-US keeps dub releases only, as the calendar's own audio filter does.",
+        "operationId": "crunchyroll-release-calendar",
+        "parameters": [
+          {
+            "description": "Window start: a date (read as 00:00 UTC) or an RFC 3339 time",
+            "in": "query",
+            "name": "from_date",
+            "required": true,
+            "type": "string",
+            "x-example": "2026-11-17"
+          },
+          {
+            "description": "Window end: a date (read as the end of that UTC day) or an RFC 3339 time; default from_date plus 7 days; at most 30 days after from_date",
+            "in": "query",
+            "name": "to_date",
+            "type": "string",
+            "x-example": "2026-11-24"
+          },
+          {
+            "description": "Order; default newly_added",
+            "enum": [
+              "newly_added",
+              "popularity",
+              "alphabetical"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string",
+            "x-example": "newly_added"
+          },
+          {
+            "description": "Audio language, e.g. en-US for dub releases only. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "filtered_audio_locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Zero-based offset; the source returns at most 500 episodes per call",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.releaseCalendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Crunchyroll episode releases in a date window",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Runs the site's own search and returns its result groups: top_results, series, movie_listing, episode and music, each with its total count and items. Catalogue groups carry panels with series or episode metadata; the music group carries music videos and concerts in music_items. type selects groups; n and start page within each group.",
+        "operationId": "crunchyroll-search",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "one piece"
+          },
+          {
+            "description": "Comma-separated result groups; any of top_results, series, movie_listing, episode, music. Default: top_results, series, movie_listing and episode",
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "series,episode"
+          },
+          {
+            "description": "Results per group, 1-100; default 20",
+            "in": "query",
+            "name": "n",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Zero-based offset into each group; default 0",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Audio language whose versions to prefer. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "preferred_audio_language",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Crunchyroll",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/seasonal-tags": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every Crunchyroll simulcast season, newest first, with its localized name: 72 seasons from fall-2026 back to winter-2009 on 2026-11-24. These ids are the seasonal_tag values of crunchyroll-browse.",
+        "operationId": "crunchyroll-seasonal-tags",
+        "parameters": [
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.seasonalTagsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Crunchyroll simulcast seasons",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every season of a Crunchyroll series: id, title, season number and display number, episode count, description, artwork, maturity ratings, sub/dub flags, audio and subtitle locales and the season's audio versions (each version's own season id). force_locale returns the season ids of one audio version, e.g. en-US for the English dub; the default is the original-language versions.",
+        "operationId": "crunchyroll-seasons",
+        "parameters": [
+          {
+            "description": "Series id, e.g. GRDV0019R",
+            "in": "query",
+            "name": "series_id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Audio language whose season versions to return, e.g. en-US or ja-JP. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "force_locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.seasonsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Crunchyroll series' seasons",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/series": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Crunchyroll (crunchyroll.com) series as the site's own content API serves it: title, slugs, description and extended description, keywords, simulcast season tags, poster and localized artwork, season, episode and media counts, maturity ratings and content descriptors, sub/dub flags, audio and subtitle locales, availability, launch year and awards. Ids come from crunchyroll-search, crunchyroll-browse or a crunchyroll.com/series/<id>/ URL. Every response reports the catalogue country of the anonymous token (US).",
+        "operationId": "crunchyroll-series",
+        "parameters": [
+          {
+            "description": "Series id, e.g. GRDV0019R",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.seriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Crunchyroll series",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/series-mapping": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the mapping the Crunchyroll series page uses for its Read the manga and Shop links: the anime entry, the Crunchyroll Manga title with its chapters, and the Crunchyroll Store links, each as the source's own object.",
+        "operationId": "crunchyroll-series-mapping",
+        "parameters": [
+          {
+            "description": "Anime series id, e.g. GRDV0019R",
+            "in": "query",
+            "name": "series_id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.seriesMappingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Crunchyroll series' manga and store links",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the More Like This titles the site shows for a Crunchyroll series or movie, each with its metadata and star rating, in the source's order. Episode ids have no similar titles.",
+        "operationId": "crunchyroll-similar",
+        "parameters": [
+          {
+            "description": "Series or movie id, e.g. GRDV0019R",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Results, 1-50; default 20",
+            "in": "query",
+            "name": "n",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Zero-based offset; default 0",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.similarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List titles similar to a Crunchyroll series",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/sitemap-urls": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every URL of one Crunchyroll child sitemap with its change frequency and localized alternates, and for series, episode and artist pages the content id ready for crunchyroll-series, crunchyroll-episode or crunchyroll-music-artists. Episode sitemaps hold up to 1,000 URLs each.",
+        "operationId": "crunchyroll-sitemap-urls",
+        "parameters": [
+          {
+            "description": "Child sitemap URL exactly as crunchyroll-sitemaps lists it",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.crunchyroll.com/sitemaps/series/A.xml?page=0"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.sitemapURLsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the URLs of one Crunchyroll sitemap",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/sitemaps": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every child sitemap of Crunchyroll's sitemap index, classified by section: series and episode pages by first letter and page, simulcasts, category and video pages, extras and static routes, and the news site's per-locale latest, categories, movies, manga, games, quizzes and features. Pass a url to crunchyroll-sitemap-urls to list its pages; this is the complete catalogue enumeration path.",
+        "operationId": "crunchyroll-sitemaps",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.sitemapsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Crunchyroll sitemaps",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/sub-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the sub-categories of one Crunchyroll category with localized names and descriptions, e.g. action has adventure, comedy, drama, fantasy, historical, post-apocalyptic, sci-fi, supernatural and thriller. Several are only sub-categories (isekai, mecha, mystery, harem, idols, magical girls, historical, post-apocalyptic and the villains collections). Browse one as categories=<parent>,<sub>.",
+        "operationId": "crunchyroll-sub-categories",
+        "parameters": [
+          {
+            "description": "Parent category id from crunchyroll-categories, e.g. action or slice of life",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "action"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.subCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one Crunchyroll category's sub-categories",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    },
+    "/crunchyroll/up-next": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the episode the site plays for a Crunchyroll series (its first episode for a viewer without history) or after an episode, as a panel with full episode metadata. preferred_audio_language picks that episode's version in an audio language, e.g. en-US for the dub.",
+        "operationId": "crunchyroll-up-next",
+        "parameters": [
+          {
+            "description": "Series id (the episode to start with) or episode id (the next episode)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "GRDV0019R"
+          },
+          {
+            "description": "Audio language whose episode version to return, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+            "in": "query",
+            "name": "preferred_audio_language",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Interface locale for titles and descriptions; default en-US",
+            "enum": [
+              "en-US",
+              "id-ID",
+              "de-DE",
+              "es-419",
+              "es-ES",
+              "fr-FR",
+              "it-IT",
+              "ko-KR",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "ar-SA",
+              "hi-IN",
+              "th-TH",
+              "zh-TW"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+            "enum": [
+              "US",
+              "GB"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/crunchyroll.upNextResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Crunchyroll episode to watch next",
+        "tags": [
+          "crunchyroll"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "crunchyroll"
+    }
+  ]
+}
