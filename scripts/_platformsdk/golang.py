@@ -220,7 +220,7 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     invalid_enum_params = []
     path_values = {}
     query_name = ""
-    query_value: Any = ""
+    query_value = ""
     query_check_name = ""
     query_check_value = ""
     query_array = False
@@ -261,7 +261,7 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         if location == "query" and not query_check_name and isinstance(value, str):
             query_check_name, query_check_value = param["name"], value
         if location == "query" and not query_name:
-            query_name, query_value = param["name"], value if not isinstance(value, list) else value[0]
+            query_name, query_value = param["name"], str(value if not isinstance(value, list) else value[0])
         test_params.append(f"{_go_string(str(param['name']))}: {_go_value(value)}")
         invalid_value = "__invalid_enum__" if location == "query" and param.get("enum") else value
         invalid_enum_params.append(f"{_go_string(str(param['name']))}: {_go_value(invalid_value)}")
@@ -277,9 +277,7 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     values["invalid_enum_name"] = invalid_enum_name or '""'
     values["fixture_path"] = expected_path.lstrip("/")
     values["query_name"] = _go_string(query_name)
-    values["query_value"] = (
-        _go_string(query_value) if isinstance(query_value, str) else f"fmt.Sprint({_go_value(query_value)})"
-    )
+    values["query_value"] = _go_string(query_value)
     values["query_array"] = "true" if query_array else "false"
     values["query_array_expected"] = _go_string(query_array_expected)
     values["query_array_multi"] = "true" if query_array_multi else "false"
