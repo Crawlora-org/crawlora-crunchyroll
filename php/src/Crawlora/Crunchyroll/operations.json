@@ -1,0 +1,3070 @@
+{
+  "platform": "crunchyroll",
+  "operationCount": 30,
+  "operationIds": [
+    "crunchyroll-browse",
+    "crunchyroll-browse-index",
+    "crunchyroll-categories",
+    "crunchyroll-collection",
+    "crunchyroll-episode",
+    "crunchyroll-episodes",
+    "crunchyroll-home-feed",
+    "crunchyroll-languages",
+    "crunchyroll-music-artist-concerts",
+    "crunchyroll-music-artist-videos",
+    "crunchyroll-music-artists",
+    "crunchyroll-music-concerts",
+    "crunchyroll-music-featured",
+    "crunchyroll-music-feed",
+    "crunchyroll-music-videos",
+    "crunchyroll-news",
+    "crunchyroll-objects",
+    "crunchyroll-previous-episode",
+    "crunchyroll-rating",
+    "crunchyroll-release-calendar",
+    "crunchyroll-search",
+    "crunchyroll-seasonal-tags",
+    "crunchyroll-seasons",
+    "crunchyroll-series",
+    "crunchyroll-series-mapping",
+    "crunchyroll-similar",
+    "crunchyroll-sitemap-urls",
+    "crunchyroll-sitemaps",
+    "crunchyroll-sub-categories",
+    "crunchyroll-up-next"
+  ],
+  "methods": {
+    "browse": "crunchyroll-browse",
+    "browse_index": "crunchyroll-browse-index",
+    "categories": "crunchyroll-categories",
+    "collection": "crunchyroll-collection",
+    "episode": "crunchyroll-episode",
+    "episodes": "crunchyroll-episodes",
+    "home_feed": "crunchyroll-home-feed",
+    "languages": "crunchyroll-languages",
+    "music_artist_concerts": "crunchyroll-music-artist-concerts",
+    "music_artist_videos": "crunchyroll-music-artist-videos",
+    "music_artists": "crunchyroll-music-artists",
+    "music_concerts": "crunchyroll-music-concerts",
+    "music_featured": "crunchyroll-music-featured",
+    "music_feed": "crunchyroll-music-feed",
+    "music_videos": "crunchyroll-music-videos",
+    "news": "crunchyroll-news",
+    "objects": "crunchyroll-objects",
+    "previous_episode": "crunchyroll-previous-episode",
+    "rating": "crunchyroll-rating",
+    "release_calendar": "crunchyroll-release-calendar",
+    "search": "crunchyroll-search",
+    "seasonal_tags": "crunchyroll-seasonal-tags",
+    "seasons": "crunchyroll-seasons",
+    "series": "crunchyroll-series",
+    "series_mapping": "crunchyroll-series-mapping",
+    "similar": "crunchyroll-similar",
+    "sitemap_urls": "crunchyroll-sitemap-urls",
+    "sitemaps": "crunchyroll-sitemaps",
+    "sub_categories": "crunchyroll-sub-categories",
+    "up_next": "crunchyroll-up-next"
+  },
+  "operations": {
+    "crunchyroll-browse": {
+      "id": "crunchyroll-browse",
+      "method": "GET",
+      "path": "/crunchyroll/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popularity",
+            "newly_added",
+            "alphabetical"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ]
+        },
+        {
+          "name": "categories",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "seasonal_tag",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "is_subbed",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "is_dubbed",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "filtered_audio_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filtered_text_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "n",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sort order; default is the source's own (alphabetical)",
+          "enum": [
+            "popularity",
+            "newly_added",
+            "alphabetical"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string",
+          "x-example": "popularity"
+        },
+        {
+          "description": "Content type; default series and movies together",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "series"
+        },
+        {
+          "description": "Comma-separated category ids, all of which must match, e.g. action or action,isekai. Values from crunchyroll-categories and crunchyroll-sub-categories",
+          "in": "query",
+          "name": "categories",
+          "type": "string",
+          "x-example": "action"
+        },
+        {
+          "description": "Simulcast season from crunchyroll-seasonal-tags, e.g. fall-2026",
+          "in": "query",
+          "name": "seasonal_tag",
+          "type": "string",
+          "x-example": "fall-2026"
+        },
+        {
+          "description": "Only titles with (true) or without (false) subtitles",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "is_subbed",
+          "type": "string",
+          "x-example": "true"
+        },
+        {
+          "description": "Only titles with (true) or without (false) a dub",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "is_dubbed",
+          "type": "string",
+          "x-example": "true"
+        },
+        {
+          "description": "Audio language the title must have, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "filtered_audio_locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Subtitle language the title must have, e.g. es-419. Values come from crunchyroll-languages (subtitle_languages)",
+          "in": "query",
+          "name": "filtered_text_locale",
+          "type": "string",
+          "x-example": "es-419"
+        },
+        {
+          "description": "Text the title must match",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "naruto"
+        },
+        {
+          "description": "Page size, 1-100; default 36 (the site's own)",
+          "in": "query",
+          "name": "n",
+          "type": "integer",
+          "x-example": 36
+        },
+        {
+          "description": "Zero-based offset; default 0",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-browse-index": {
+      "id": "crunchyroll-browse-index",
+      "method": "GET",
+      "path": "/crunchyroll/browse-index",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ]
+        },
+        {
+          "name": "categories",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "is_subbed",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "is_dubbed",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Content type",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "series"
+        },
+        {
+          "description": "Comma-separated category ids from crunchyroll-categories and crunchyroll-sub-categories",
+          "in": "query",
+          "name": "categories",
+          "type": "string",
+          "x-example": "action"
+        },
+        {
+          "description": "Only titles with (true) or without (false) subtitles",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "is_subbed",
+          "type": "string",
+          "x-example": "true"
+        },
+        {
+          "description": "Only titles with (true) or without (false) a dub",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "is_dubbed",
+          "type": "string",
+          "x-example": "true"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-categories": {
+      "id": "crunchyroll-categories",
+      "method": "GET",
+      "path": "/crunchyroll/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-collection": {
+      "id": "crunchyroll-collection",
+      "method": "GET",
+      "path": "/crunchyroll/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "collection_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Collection id from crunchyroll-home-feed, e.g. Curation_Collections/Dynamic/Top_10_US",
+          "in": "query",
+          "name": "collection_id",
+          "required": true,
+          "type": "string",
+          "x-example": "Curation_Collections/Dynamic/Top_10_US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-episode": {
+      "id": "crunchyroll-episode",
+      "method": "GET",
+      "path": "/crunchyroll/episode",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Episode id, e.g. G8WUND3JW",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "G8WUND3JW"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-episodes": {
+      "id": "crunchyroll-episodes",
+      "method": "GET",
+      "path": "/crunchyroll/episodes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filtered_audio_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filtered_text_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Season id from crunchyroll-seasons, e.g. G6Q9GGV46",
+          "in": "query",
+          "name": "season_id",
+          "required": true,
+          "type": "string",
+          "x-example": "G6Q9GGV46"
+        },
+        {
+          "description": "Return each episode's version in this audio language, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "filtered_audio_locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Subtitle language filter, forwarded as the site sends it. Values come from crunchyroll-languages (subtitle_languages)",
+          "in": "query",
+          "name": "filtered_text_locale",
+          "type": "string",
+          "x-example": "de-DE"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-home-feed": {
+      "id": "crunchyroll-home-feed",
+      "method": "GET",
+      "path": "/crunchyroll/home-feed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-languages": {
+      "id": "crunchyroll-languages",
+      "method": "GET",
+      "path": "/crunchyroll/languages",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-artist-concerts": {
+      "id": "crunchyroll-music-artist-concerts",
+      "method": "GET",
+      "path": "/crunchyroll/music/artist-concerts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist id (MA...)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "MA6480DAB5"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-artist-videos": {
+      "id": "crunchyroll-music-artist-videos",
+      "method": "GET",
+      "path": "/crunchyroll/music/artist-videos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist id (MA...)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "MA179CB50D"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-artists": {
+      "id": "crunchyroll-music-artists",
+      "method": "GET",
+      "path": "/crunchyroll/music/artists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated artist ids (MA...), at most 100",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string",
+          "x-example": "MA179CB50D"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-concerts": {
+      "id": "crunchyroll-music-concerts",
+      "method": "GET",
+      "path": "/crunchyroll/music/concerts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated concert ids (MC...), at most 100",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string",
+          "x-example": "MC51D55EA6"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-featured": {
+      "id": "crunchyroll-music-featured",
+      "method": "GET",
+      "path": "/crunchyroll/music/featured",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "series_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Series id, e.g. GRDV0019R",
+          "in": "query",
+          "name": "series_id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-feed": {
+      "id": "crunchyroll-music-feed",
+      "method": "GET",
+      "path": "/crunchyroll/music/feed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-music-videos": {
+      "id": "crunchyroll-music-videos",
+      "method": "GET",
+      "path": "/crunchyroll/music/videos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated music video ids (MV...), at most 100",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string",
+          "x-example": "MV4627F40D"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-news": {
+      "id": "crunchyroll-news",
+      "method": "GET",
+      "path": "/crunchyroll/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "top_n",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "latest_n",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Number of top stories, 1-20; default 5",
+          "in": "query",
+          "name": "top_n",
+          "type": "integer",
+          "x-example": 5
+        },
+        {
+          "description": "Number of latest stories, 1-20; default 10",
+          "in": "query",
+          "name": "latest_n",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-objects": {
+      "id": "crunchyroll-objects",
+      "method": "GET",
+      "path": "/crunchyroll/objects",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "preferred_audio_language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated content ids, at most 100, e.g. GRDV0019R,G8WUND3JW",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R,G8WUND3JW"
+        },
+        {
+          "description": "Audio language whose versions to prefer. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "preferred_audio_language",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-previous-episode": {
+      "id": "crunchyroll-previous-episode",
+      "method": "GET",
+      "path": "/crunchyroll/previous-episode",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "preferred_audio_language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Episode id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "GWDU893ZZ"
+        },
+        {
+          "description": "Audio language whose episode version to return. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "preferred_audio_language",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-rating": {
+      "id": "crunchyroll-rating",
+      "method": "GET",
+      "path": "/crunchyroll/rating",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Content id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Content type; default series",
+          "enum": [
+            "series",
+            "movie_listing",
+            "episode"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "series"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-release-calendar": {
+      "id": "crunchyroll-release-calendar",
+      "method": "GET",
+      "path": "/crunchyroll/release-calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "from_date",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "to_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "newly_added",
+            "popularity",
+            "alphabetical"
+          ]
+        },
+        {
+          "name": "filtered_audio_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Window start: a date (read as 00:00 UTC) or an RFC 3339 time",
+          "in": "query",
+          "name": "from_date",
+          "required": true,
+          "type": "string",
+          "x-example": "2026-11-17"
+        },
+        {
+          "description": "Window end: a date (read as the end of that UTC day) or an RFC 3339 time; default from_date plus 7 days; at most 30 days after from_date",
+          "in": "query",
+          "name": "to_date",
+          "type": "string",
+          "x-example": "2026-11-24"
+        },
+        {
+          "description": "Order; default newly_added",
+          "enum": [
+            "newly_added",
+            "popularity",
+            "alphabetical"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string",
+          "x-example": "newly_added"
+        },
+        {
+          "description": "Audio language, e.g. en-US for dub releases only. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "filtered_audio_locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Zero-based offset; the source returns at most 500 episodes per call",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-search": {
+      "id": "crunchyroll-search",
+      "method": "GET",
+      "path": "/crunchyroll/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "n",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "preferred_audio_language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "one piece"
+        },
+        {
+          "description": "Comma-separated result groups; any of top_results, series, movie_listing, episode, music. Default: top_results, series, movie_listing and episode",
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "series,episode"
+        },
+        {
+          "description": "Results per group, 1-100; default 20",
+          "in": "query",
+          "name": "n",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Zero-based offset into each group; default 0",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Audio language whose versions to prefer. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "preferred_audio_language",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-seasonal-tags": {
+      "id": "crunchyroll-seasonal-tags",
+      "method": "GET",
+      "path": "/crunchyroll/seasonal-tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-seasons": {
+      "id": "crunchyroll-seasons",
+      "method": "GET",
+      "path": "/crunchyroll/seasons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "series_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "force_locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Series id, e.g. GRDV0019R",
+          "in": "query",
+          "name": "series_id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Audio language whose season versions to return, e.g. en-US or ja-JP. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "force_locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-series": {
+      "id": "crunchyroll-series",
+      "method": "GET",
+      "path": "/crunchyroll/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Series id, e.g. GRDV0019R",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-series-mapping": {
+      "id": "crunchyroll-series-mapping",
+      "method": "GET",
+      "path": "/crunchyroll/series-mapping",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "series_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Anime series id, e.g. GRDV0019R",
+          "in": "query",
+          "name": "series_id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-similar": {
+      "id": "crunchyroll-similar",
+      "method": "GET",
+      "path": "/crunchyroll/similar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "n",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Series or movie id, e.g. GRDV0019R",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Results, 1-50; default 20",
+          "in": "query",
+          "name": "n",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Zero-based offset; default 0",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-sitemap-urls": {
+      "id": "crunchyroll-sitemap-urls",
+      "method": "GET",
+      "path": "/crunchyroll/sitemap-urls",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Child sitemap URL exactly as crunchyroll-sitemaps lists it",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.crunchyroll.com/sitemaps/series/A.xml?page=0"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-sitemaps": {
+      "id": "crunchyroll-sitemaps",
+      "method": "GET",
+      "path": "/crunchyroll/sitemaps",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-sub-categories": {
+      "id": "crunchyroll-sub-categories",
+      "method": "GET",
+      "path": "/crunchyroll/sub-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Parent category id from crunchyroll-categories, e.g. action or slice of life",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "action"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "crunchyroll-up-next": {
+      "id": "crunchyroll-up-next",
+      "method": "GET",
+      "path": "/crunchyroll/up-next",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "preferred_audio_language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "GB"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Series id (the episode to start with) or episode id (the next episode)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "GRDV0019R"
+        },
+        {
+          "description": "Audio language whose episode version to return, e.g. en-US. Values come from crunchyroll-languages (audio_languages); unknown values are rejected because the source silently ignores them",
+          "in": "query",
+          "name": "preferred_audio_language",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Interface locale for titles and descriptions; default en-US",
+          "enum": [
+            "en-US",
+            "id-ID",
+            "de-DE",
+            "es-419",
+            "es-ES",
+            "fr-FR",
+            "it-IT",
+            "ko-KR",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "ar-SA",
+            "hi-IN",
+            "th-TH",
+            "zh-TW"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Catalogue country: US (default) or GB. The catalogue, availability, panels and feeds differ by country.",
+          "enum": [
+            "US",
+            "GB"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
